@@ -61,26 +61,32 @@ def prepare_data():
         X_test_tensor,
         y_train_tensor,
         y_test_tensor,
-        scaler
+        scalar
     )
 
 if __name__ == "__main__":
     (
-        X_train_scaled,
-        X_test_scaled,
-        y_train,
-        y_test,
+        X_train_tensor,
+        X_test_tensor,
+        y_train_tensor,
+        y_test_tensor,
         scaler
     ) = prepare_data()
 
-    print("Training input shape:", X_train_scaled.shape)
-    print("Testing input shape:", X_test_scaled.shape)
+    print("\nTRAINING INPUT SHAPE")
+    print(X_train_tensor.shape)
 
-    print("\nTraining label distribution:")
-    print(y_train.value_counts())
+    print("\nTESTING INPUT SHAPE")
+    print(X_test_tensor.shape)
 
-    print("\nTesting label distribution:")
-    print(y_test.value_counts())
+    print("\nTRAINING TARGET SHAPE")
+    print(y_train_tensor.shape)
 
-    print("\nFirst scaled training customer:")
-    print(X_train_scaled[0])
+    print("\nTESTING TARGET SHAPE")
+    print(y_test_tensor.shape)
+
+    print("\nFIRST SCALED TRAINING CUSTOMER")
+    print(X_train_tensor[0])
+
+    print("\nFIRST TRAINING TARGET")
+    print(y_train_tensor[0])

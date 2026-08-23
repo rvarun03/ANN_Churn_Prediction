@@ -1,8 +1,10 @@
 from pathlib import Path
 
 import pandas as pd
+import torch
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
+
 
 def prepare_data():
 
@@ -31,12 +33,35 @@ def prepare_data():
     X_train_scaled=scalar.fit_transform(X_train)
     X_test_scaled=scalar.transform(X_test)
 
-    return (
+    ## convert input into tensors
+
+    X_train_tensor=torch.tensor(
         X_train_scaled,
+        dtype=torch.float32
+    )
+
+    X_test_tensor= torch.tensor(
         X_test_scaled,
-        y_train,
-        y_test,
-        scalar
+        dtype= torch.float32
+    )
+
+    y_train_tensor = torch.tensor(
+        y_train.to_numpy(),
+        dtype=torch.float32
+    ).reshape(-1, 1)
+
+    y_test_tensor = torch.tensor(
+        y_test.to_numpy(),
+        dtype=torch.float32
+    ).reshape(-1, 1)
+
+
+    return (
+        X_train_tensor,
+        X_test_tensor,
+        y_train_tensor,
+        y_test_tensor,
+        scaler
     )
 
 if __name__ == "__main__":
